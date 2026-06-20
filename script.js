@@ -2417,6 +2417,14 @@ const resultScoreText = document.getElementById('result-score');
 function startQuiz() {
     currentQuestionIndex = 0;
     score = 0;
+    
+    // 1. Перемешиваем всю базу вопросов
+    shuffleQuestions(quizData);
+    
+    // 2. Обрезаем массив, оставляя только первые 20 случайных вопросов
+    // Если хотите другое количество, просто замените 20 на нужное число
+    quizData.length = Math.min(quizData.length, 20); 
+    
     quizWindow.style.display = 'block';
     resultWindow.style.display = 'none';
     loadQuestion();
@@ -2512,5 +2520,13 @@ function restartQuiz() {
     startQuiz();
 }
 
+// Функция для случайного перемешивания вопросов (Алгоритм Фишера-Йетса)
+function shuffleQuestions(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+}
 // Старт теста
 startQuiz();
+
