@@ -2423,7 +2423,7 @@ function startQuiz() {
     
     // 2. Обрезаем массив, оставляя только первые 20 случайных вопросов
     // Если хотите другое количество, просто замените 20 на нужное число
-    quizData.length = Math.min(quizData.length, 20); 
+    quizData.length = Math.min(quizData.length, 120); 
     
     quizWindow.style.display = 'block';
     resultWindow.style.display = 'none';
